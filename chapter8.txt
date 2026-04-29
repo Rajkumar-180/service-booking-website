@@ -1,0 +1,114 @@
+33
+8.1 SYSTEM DESIGN
+The system is designed using a three-tier architecture consisting of the presentation layer,
+application layer, and data layer to ensure efficient and secure operation. The presentation layer,
+developed using HTML, CSS, and JavaScript, provides a user-friendly interface for performing
+actions such as registration, login, and file management. The application layer, implemented
+using Java, handles core functionalities including user authentication, file processing, and
+anomaly detection by analyzing user behavior patterns. The data layer uses an SQL database to
+store user details, file information, and activity logs required for system operations and
+monitoring. The system ensures secure communication between all layers, and the anomaly
+detection module continuously analyzes user activities to identify suspicious behavior and
+generate alerts. This structured design improves system performance, security, and scalability.
+SYSTEM ARCHITECTURE
+The system is designed as a web-based application with multiple user interfaces, including a
+Home Page, User Login Page, Admin Page, and Passkey Verification Page. The architecture
+focuses on secure access control and file management.
+Initially, the user accesses the system through the Home Page, where they can navigate to either
+the user or admin login. When the user enters their username and password, the system verifies
+the credentials. After successful login, the user is redirected to a Passkey Page, which acts as an
+additional security layer. Only when the correct passkey is entered, the user is granted access to
+the system.
+Once authenticated, the user can access features such as file upload, file viewing, and file
+management. Similarly, the Admin Panel allows the administrator to monitor user activities,
+manage users, and view system logs.
+Behind the scenes, the system maintains user data, file details, and activity records, which are
+used to monitor behavior. The system checks user actions and identifies unusual activities. If any
+suspicious behavior is detected, the system can generate alerts or restrict access.
+34
+35
+FLOW CHART DIAGRAM
+36
+DATA FLOW DIAGRAM (DFD)
+The Data Flow Diagram (DFD) represents how data moves through the system and how different
+processes interact with each other. It shows the flow of information between the user, system
+processes, and the database in the AI-Based Secure File Storage with Anomaly Detection
+system.
+DFD LEVEL 0 (CONTEXT LEVEL)
+At the highest level, the system is represented as a single process called the Secure File Storage
+System. The User interacts with the system by providing inputs such as login details and file
+operations. The system processes these requests and stores or retrieves data from the database.
+The Admin monitors the system and manages user activities. This level gives an overall view of
+the system without internal details.
+DFD LEVEL 1
+In Level 1, the system is divided into major processes:
+ Authentication Process: The user enters login credentials (username and password),
+which are verified by the system.
+ Passkey Verification: After successful login, the system asks for a passkey as an
+additional security layer. Access is granted only if the passkey is correct.
+ File Management: Once authenticated, the user can upload, view, download, and
+manage files.
+ Activity Logging: All user actions such as login, file upload, and access are recorded in
+the database.
+ Anomaly Detection: The system analyzes activity logs to identify unusual or suspicious
+behavior.
+ Alerts/Blocking: If any anomaly is detected, the system generates alerts or blocks the
+user to prevent security threats.
+37
+DFD LEVEL 2
+ The user enters username and password, which are validated.
+ If credentials are incorrect, access is denied.
+ If valid, the user proceeds to passkey entry.
+ The system verifies the passkey; incorrect passkey leads to denial of access.
+ After successful verification, the user accesses the dashboard.
+ The user performs file operations such as upload, download, or viewing files.
+ All actions are stored as activity logs in the database.
+ The system analyzes these logs to detect abnormal patterns.
+ If suspicious behavior is found, the system generates alerts or blocks the user.
+38
+39
+8.3 DATABASE DESIGN
+The database is designed to efficiently store and manage user information, file details, and
+system activity logs. It ensures data integrity, security, and easy retrieval of information required
+for system operations and anomaly detection. The database follows a relational structure where
+different tables are connected using primary and foreign keys.
+8.3.1. USERS TABLE
+Field Name Data Type Description
+user_id INT (PK) Unique ID for each user
+Username VARCHAR Username of the user
+Email VARCHAR User email address
+Password VARCHAR Encrypted password
+Role VARCHAR User/Admin role
+created_at DATETIME Account creation date
+8.3.2. PASSKEY TABLE
+Stores passkey details for additional authentication.
+Field Name Data Type Description
+passkey_id INT (PK) Unique ID for passkey
+user_id INT (PK) Reference to Users table
+passkey VARCHAR Secret passkey value
+created_at DATETIME Passkey creation time
+40
+8.3.3. FILES TABLE
+Stores uploaded file details.
+Field Name Data Type Description
+file_id INT (PK) Unique file ID
+user_id INT (PK) Owner of the file
+file_name VARCHAR Name of the file
+file_path VARCHAR Storage location
+upload_date DATETIME File upload date
+8.3.4. ACTIVITY LOGS TABLE
+Stores all user activities for monitoring.
+Field Name Data Type Description
+log_id INT (PK) Unique log ID
+user_id INT (PK) User performing the action
+Activity VARCHAR Type of activity (login,
+upload)
+Timestamp DATETIME Time of activity
+Status VARCHAR Success / Failed
+8.3.5. ANOMALY TABLE
+Stores detected anomalies.
+Field Name Data Type Description
+anomaly_id INT (PK) Unique anomaly ID
+user_id INT (FK) Related user
+Description VARCHAR Suspicious activity description
+detected_at DATETIME Detection tim
